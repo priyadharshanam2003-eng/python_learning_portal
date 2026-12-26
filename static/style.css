@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; --accent: #2f6f5e; }
+body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 42rem; margin: 0 auto; padding: 1rem; }
+header { border-bottom: 3px solid var(--accent); padding-bottom: .5rem; font-weight: 700; font-size: 1.3rem; }
+textarea, pre { box-sizing: border-box; width: 100%; font: 15px/1.5 Consolas, monospace; padding: .75rem; border: 1px solid #8886; }
+pre { min-height: 3rem; white-space: pre-wrap; }
+button { background: var(--accent); color: #fff; border: 0; padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+button:disabled { opacity: .6; }
+a { color: inherit; text-decoration-color: var(--accent); }
