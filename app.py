@@ -22,6 +22,12 @@ def user_id():
     return session["user"]
 
 
+@app.context_processor
+def menu():
+    rows = query("SELECT slug FROM progress WHERE user = ?", (user_id(),))
+    return {"menu": LESSONS, "finished": [r[0] for r in rows]}
+
+
 @app.route("/progress/<slug>", methods=["POST"])
 def save_progress(slug):
     if slug not in [x["slug"] for x in LESSONS]:
@@ -32,9 +38,7 @@ def save_progress(slug):
 
 @app.route("/")
 def home():
-    rows = query("SELECT slug FROM progress WHERE user = ?", (user_id(),))
-    done = [r[0] for r in rows]
-    return render_template("index.html", lessons=LESSONS, done=done)
+    return render_template("index.html")
 
 
 @app.route("/lesson/<slug>")

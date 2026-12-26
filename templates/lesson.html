@@ -1,14 +1,22 @@
 {% extends "base.html" %}
-{% block title %}{{ lesson.title }} | PyPath{% endblock %}
+{% block title %}{{ lesson.title }} | Python Course{% endblock %}
 {% block description %}{{ lesson.text }}{% endblock %}
 {% block content %}
 <h1>{{ lesson.title }}</h1>
 <p>{{ lesson.text }}</p>
+{% if lesson.points %}
+<section class="notes"><h2>Key points</h2><ul>{% for p in lesson.points %}<li>{{ p }}</li>{% endfor %}</ul></section>
+<section class="example"><h2>Example</h2><pre>{{ lesson.example }}</pre></section>
+{% endif %}
+<h2>Try it yourself</h2>
 <p><strong>{{ lesson.task }}</strong></p>
 <textarea id="code" rows="10" spellcheck="false" aria-label="Your code">{{ lesson.code }}</textarea>
 <button id="run" data-slug="{{ lesson.slug }}" data-expected="{{ lesson.expected }}">Run code</button>
 <pre id="output" aria-live="polite"></pre>
 <p id="result" aria-live="polite"></p>
-{% if nxt %}<p><a href="{{ url_for('lesson', slug=nxt.slug) }}">Next lesson: {{ nxt.title }}</a></p>{% endif %}
+<p class="pager">
+  {% if lesson.order > 0 %}<a class="nav" href="{{ url_for('lesson', slug=menu[lesson.order - 1].slug) }}">Previous</a>{% endif %}
+  {% if nxt %}<a class="nav next" href="{{ url_for('lesson', slug=nxt.slug) }}">Next: {{ nxt.title }}</a>{% endif %}
+</p>
 <script src="{{ url_for('static', filename='runner.js') }}"></script>
 {% endblock %}

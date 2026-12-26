@@ -1,19 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Learn Python by running it</h1>
-<p id="progress"></p>
-<ol>
-  {% for l in lessons %}
-  <li><a data-slug="{{ l.slug }}" href="{{ url_for('lesson', slug=l.slug) }}">{{ l.title }}</a></li>
-  {% endfor %}
-</ol>
-<script>
-  const done = {{ done|tojson }};
-  const links = document.querySelectorAll("[data-slug]");
-  let count = 0;
-  links.forEach(a => {
-    if (done.includes(a.dataset.slug)) { a.textContent += " ✓"; count++; }
-  });
-  document.getElementById("progress").textContent = `${count} of ${links.length} lessons done`;
-</script>
+<p id="progress">{{ finished|length }} of {{ menu|length }} lessons done</p>
+<p>Start at the beginning, or pick any topic from the menu.</p>
+<p><a class="nav" href="{{ url_for('lesson', slug=menu[0].slug) }}">Start learning</a></p>
 {% endblock %}

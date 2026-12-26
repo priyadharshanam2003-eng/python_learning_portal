@@ -3,12 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}PyPath: learn Python{% endblock %}</title>
+  <title>{% block title %}Python Learning Course with Editor{% endblock %}</title>
   <meta name="description" content="{% block description %}Short Python lessons you can run in your browser.{% endblock %}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
 </head>
 <body>
-  <header><a href="{{ url_for('home') }}">PyPath</a></header>
-  <main>{% block content %}{% endblock %}</main>
+  <header><a href="{{ url_for('home') }}">Python Learning Course with Editor</a></header>
+  <div class="layout">
+    <details class="side" open>
+      <summary>Topics</summary>
+      {% for group in menu|groupby("section")|sort(attribute="list.0.order") %}
+      <h2>{{ group.grouper }}</h2>
+      {% for l in group.list %}
+      <a href="{{ url_for('lesson', slug=l.slug) }}" {% if lesson and lesson.slug == l.slug %}class="current"{% endif %}>{{ l.title }}{% if l.slug in finished %} ✓{% endif %}</a>
+      {% endfor %}
+      {% endfor %}
+    </details>
+    <main>{% block content %}{% endblock %}</main>
+  </div>
+  <script>if (innerWidth < 800) document.querySelector(".side").open = false;</script>
 </body>
 </html>

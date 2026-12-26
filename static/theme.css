@@ -1,0 +1,18 @@
+:root { color-scheme: light; }
+body { max-width: none; margin: 0; padding: 0; background: #f6f5ff; color: #221f3b; }
+header { background: #4b2aad; border-bottom: 5px solid #ff9f1c; padding: .9rem 1.5rem; }
+header a { color: #fff; font-size: 1.4rem; text-decoration: none; }
+.layout { max-width: none; margin: 0; align-items: stretch; }
+.side { flex: 0 0 17rem; background: #ece8ff; padding: 1rem; }
+.side h2 { color: #4b2aad; text-transform: uppercase; }
+.side a { color: #221f3b; border-radius: .3rem; }
+.side a:hover { background: #fff; }
+.side a.current { background: #4b2aad; color: #fff; border-color: #ff9f1c; }
+.layout main { max-width: 60rem; padding: 1.5rem 2.5rem; }
+h1 { color: #4b2aad; margin-top: 0; }
+.notes, .example { background: #fff; border-radius: .6rem; padding: 1rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 2px 8px #4b2aad1f; }
+.example pre { background: #fff4e0; border: 0; border-left: 5px solid #ff9f1c; }
+textarea { background: #1e1a3a; color: #f4f2ff; border-radius: .6rem; }
+#output { background: #fff; border-radius: .6rem; }
+button { background: #ff9f1c; color: #221f3b; font-weight: 700; border-radius: .4rem; }
+@media (max-width: 800px) { .layout main { padding: 1rem; } }
