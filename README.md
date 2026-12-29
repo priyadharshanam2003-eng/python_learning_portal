@@ -12,8 +12,7 @@ A web-based learning portal developed using Python to support Python programming
 
 **Live Demo:**
 
-https://teams.live.com/l/message/19:uni01_4ic2n7hnh4vfmnjqhxnsup2q3mvvywetqpn4ryvplnyssetveioa@thread.v2/1798286642946?context=%7B%22contextType%22%3A%22chat%22%7D
-
+(https://priyadharshana2003.pythonanywhere.com/)
 
 
 
